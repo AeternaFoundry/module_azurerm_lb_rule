@@ -14,5 +14,15 @@ resource "azurerm_lb_rule" "lb_rules" {
   load_distribution              = each.value.load_distribution
   probe_id                       = each.value.probe_id
   tcp_reset_enabled              = each.value.tcp_reset_enabled
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

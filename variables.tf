@@ -16,6 +16,11 @@ Optional:
     - load_distribution
     - probe_id
     - tcp_reset_enabled
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -32,6 +37,12 @@ EOT
     load_distribution              = optional(string)
     probe_id                       = optional(string)
     tcp_reset_enabled              = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
